@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socialverse · all my links</title>
+    <!-- Font Awesome 6 (free) for brand icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9fafc 0%, #eef2f5 100%);
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .card {
+            max-width: 680px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 3.5rem;
+            box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+            padding: 3rem 2.5rem;
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.01);
+        }
+
+        /* header — name + logo */
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .logo-frame {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2b2d42, #3a3f5e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 25px -6px rgba(0, 0, 0, 0.3);
+            border: 3px solid white;
+        }
+
+        .logo-frame i {
+            font-size: 3.2rem;
+            color: white;
+            filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.2));
+        }
+
+        .name h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(115deg, #121826, #2b2f4b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .name .handle {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #4a4f70;
+            letter-spacing: 0.3px;
+            margin-top: 4px;
+        }
+
+        /* Button grid — every social is a button */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            width: 100%;
+            background: white;
+            border: none;
+            border-radius: 60px;
+            padding: 1.2rem 1.8rem;
+            font-size: 1.35rem;
+            font-weight: 550;
+            color: #1e1e2f;
+            text-decoration: none;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.7);
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .social-btn i {
+            font-size: 1.9rem;
+            width: 2rem;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .social-btn span {
+            flex: 1;
+            text-align: left;
+        }
+
+        .social-btn:hover {
+            background: #fcfcff;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 22px 30px -12px rgba(0, 0, 0, 0.25);
+            border-color: #ffffff;
+        }
+
+        .social-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* brand colors (subtle, icon only, but you can customise) */
+        .social-btn[data-brand="x"] i { color: #000000; }        
+        .social-btn[data-brand="instagram"] i { color: #d62976; } 
+        .social-btn[data-brand="tiktok"] i { color: #010101; }    
+        .social-btn[data-brand="snapchat"] i { color: #fffc00; stroke: #000; stroke-width: 1px; } 
+        .social-btn[data-brand="facebook"] i { color: #1877f2; }  
+        .social-btn[data-brand="telegram"] i { color: #26a5e4; }  
+        .social-btn[data-brand="whatsapp"] i { color: #25d366; }  
+        .social-btn[data-brand="youtube"] i { color: #ff0000; }   
+        .social-btn[data-brand="linkedin"] i { color: #0a66c2; }  
+        .social-btn[data-brand="pinterest"] i { color: #e60023; } 
+        .social-btn[data-brand="threads"] i { color: #000000; }   
+        .social-btn[data-brand="twitch"] i { color: #9146ff; }    
+        .social-btn[data-brand="discord"] i { color: #5865f2; }   
+        .social-btn[data-brand="github"] i { color: #171515; }    
+        .social-btn[data-brand="medium"] i { color: #000000; }    
+        .social-btn[data-brand="behance"] i { color: #1769ff; }   
+        /* fallback */
+        .social-btn i {
+            color: #2b2f4b;
+        }
+
+        /* tiny footer / watermark */
+        .footer-note {
+            text-align: center;
+            margin-top: 2.8rem;
+            font-size: 0.9rem;
+            color: #8d93b0;
+            border-top: 1px dashed rgba(0,0,0,0.07);
+            padding-top: 1.8rem;
+        }
+
+        .footer-note a {
+            color: #4c5275;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted;
+        }
+        .footer-note a:hover {
+            color: #0b0e1f;
+        }
+
+        /* responsive */
+        @media (max-width: 450px) {
+            .card { padding: 2rem 1.5rem; }
+            .profile { gap: 0.8rem; }
+            .name h1 { font-size: 2.2rem; }
+            .logo-frame { width: 70px; height: 70px; }
+            .logo-frame i { font-size: 2.8rem; }
+            .social-btn { padding: 1rem 1.5rem; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <!-- logo + name (exactly as requested) -->
+    <div class="profile">
+        <div class="logo-frame">
+            <!-- logo as icon (globe/star to match "all social") — you can replace with your own -->
+            <i class="fas fa-star"></i>
+        </div>
+        <div class="name">
+            <h1>Abubakr Raji</h1>
+            <div class="handle">Prestige Design & Prints</div>
+        </div>
+    </div>
+
+    <!-- EVERY SOCIAL MEDIA AVAILABLE (as buttons) -->
+    <div class="links-grid">
+         <!-- whatsapp -->
+         <a href="https://wa.me/+2348118539502" class="social-btn" data-brand="whatsapp" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- telegram -->
+        <a href="https://t.me/Prestige_graffix" class="social-btn" data-brand="telegram" target="_blank" rel="noopener">
+            <i class="fa-brands fa-telegram"></i>
+            <span>Telegram</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- tiktok -->
+        <a href="#" class="social-btn" data-brand="tiktok" target="_blank" rel="noopener">
+            <i class="fa-brands fa-tiktok"></i>
+            <span>TikTok</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- X (twitter) -->
+        <a href="https://x.com/abubakrraji?s=21" class="social-btn" data-brand="x" target="_blank" rel="noopener">
+            <i class="fa-brands fa-x-twitter"></i>
+            <span>X (Twitter)</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- instagram -->
+        <a href="https://www.instagram.com/prestige_designsandprints/" class="social-btn" data-brand="instagram" target="_blank" rel="noopener">
+            <i class="fa-brands fa-instagram"></i>
+            <span>Instagram</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- snapchat -->
+        <a href="https://www.snapchat.com/add/rajiabubakr2019?share_id=NsRp9xNNTT2KmmBDTmsX8g&locale=en_NG" class="social-btn" data-brand="snapchat" target="_blank" rel="noopener">
+            <i class="fa-brands fa-snapchat"></i>
+            <span>Snapchat</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- facebook -->
+        <a href="https://www.facebook.com/share/18YTReMFc9/?mibextid=wwXIfr" class="social-btn" data-brand="facebook" target="_blank" rel="noopener">
+            <i class="fa-brands fa-facebook"></i>
+            <span>Facebook</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- youtube -->
+        <a href="https://youtube.com/@rajiabubakr7215?si=Rq4vWiRsaDOXZkZW" class="social-btn" data-brand="youtube" target="_blank" rel="noopener">
+            <i class="fa-brands fa-youtube"></i>
+            <span>YouTube</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- linkedin -->
+        <a href="https://www.linkedin.com/in/raji-abubakr-948156361/" class="social-btn" data-brand="linkedin" target="_blank" rel="noopener">
+            <i class="fa-brands fa-linkedin"></i>
+            <span>LinkedIn</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- pinterest -->
+        <a href="https://pin.it/6WuQ33sWA" class="social-btn" data-brand="pinterest" target="_blank" rel="noopener">
+            <i class="fa-brands fa-pinterest"></i>
+            <span>Pinterest</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- threads -->
+        <!-- <a href="#" class="social-btn" data-brand="threads" target="_blank" rel="noopener">
+            <i class="fa-brands fa-threads"></i>
+            <span>Threads</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a> -->
+        <!-- twitch -->
+        <!-- <a href="#" class="social-btn" data-brand="twitch" target="_blank" rel="noopener">
+            <i class="fa-brands fa-twitch"></i>
+            <span>Twitch</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a> -->
+        <!-- discord -->
+        <a href="https://discord.com/quest-home" class="social-btn" data-brand="discord" target="_blank" rel="noopener">
+            <i class="fa-brands fa-discord"></i>
+            <span>Discord</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- github (developer / social coding) -->
+        <a href="https://github.com/prestige0309" class="social-btn" data-brand="github" target="_blank" rel="noopener">
+            <i class="fa-brands fa-github"></i>
+            <span>GitHub</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- medium -->
+        <!-- <a href="#" class="social-btn" data-brand="medium" target="_blank" rel="noopener">
+            <i class="fa-brands fa-medium"></i>
+            <span>Medium</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a> -->
+        <!-- behance -->
+        <a href="https://www.behance.net/rajiabubakr" class="social-btn" data-brand="behance" target="_blank" rel="noopener">
+            <i class="fa-brands fa-behance"></i>
+            <span>Behance</span>
+            <i class="fas fa-arrow-up-right-from-screen" style="font-size: 1rem; opacity: 0.6;"></i>
+        </a>
+        <!-- you can add more like Reddit, Tumblr, etc. but this covers most -->
+    </div>
+
+    <!-- subtle footer with a fake update (you can put your real link) -->
+    <div class="footer-note">
+        ✦ every social imaginable — updated 2026 ✦ <br>
+        <a href="#">contact@09139931976</a>
+    </div>
+</div>
+
+<!-- (all # links are placeholders. Replace href with your real profiles) -->
+</body>
+</html>
